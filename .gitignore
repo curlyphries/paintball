@@ -1,0 +1,23 @@
+# Godot's import cache and class cache
+.godot/
+
+# The exported game, which each machine makes for itself. (The empty .gdignore stays: it
+# keeps Godot from importing the exported pictures as if they were the game's own.)
+export/*
+!export/.gdignore
+
+# The relay's one package
+node_modules/
+
+# A server's own settings
+.env
+
+# Logs and pictures the tools and tests make
+.logs/
+.shots/
+tests/net/tmp/
+__pycache__/
+
+# Files some systems leave behind
+.DS_Store
+Thumbs.db

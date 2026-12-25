@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="MapTheme" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/map_theme.gd" id="1_theme"]
+
+[resource]
+script = ExtResource("1_theme")
+theme_name = "neon"
+ground_tint = Color(0.8, 0.74, 1, 1)
+surface_tint = Color(0.86, 0.78, 1, 1)
+sky_top = Color(0.02, 0.02, 0.09, 1)
+sky_horizon = Color(0.26, 0.08, 0.4, 1)
+ground_horizon = Color(0.18, 0.07, 0.31, 1)
+ground_bottom = Color(0.12, 0.06, 0.23, 1)
+cloud_cover = 0.22
+cloud_color = Color(0.62, 0.34, 0.72, 1)
+cloud_shade = Color(0.16, 0.09, 0.28, 1)
+sun_halo = 0.5
+star_amount = 0.8
+light_color = Color(0.74, 0.78, 1, 1)
+light_energy = 0.76
+sun_height_degrees = 52.0
+sun_turn_degrees = -35.0
+shadow_strength = 0.9
+ambient_color = Color(0.52, 0.36, 0.86, 1)
+ambient_energy = 0.67
+ambient_sky_mix = 0.3
+fog_color = Color(0.22, 0.08, 0.36, 1)
+fog_density = 0.003
+fog_begin_metres = 20.0
+fog_end_metres = 220.0
+fog_strength = 0.8
+fog_sky = 0.15
+exposure = 1.0
+saturation = 1.15
+contrast = 1.06
+glow_strength = 0.8

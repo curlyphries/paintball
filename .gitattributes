@@ -1,0 +1,3 @@
+# Every text file keeps its Unix line ends, also in a clone made on Windows. The scripts
+# and the Docker files do not run with others.
+* text=auto eol=lf

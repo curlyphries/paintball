@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/blaster.glb" id="1_model"]
+
+[sub_resource type="StandardMaterial3D" id="paint"]
+albedo_color = Color(0.98, 0.83, 0.22, 1)
+
+[sub_resource type="StandardMaterial3D" id="steel"]
+albedo_color = Color(0.55, 0.58, 0.68, 1)
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+albedo_color = Color(0.24, 0.24, 0.28, 1)
+
+[sub_resource type="CapsuleMesh" id="pod"]
+material = SubResource("paint")
+radius = 0.023
+height = 0.11
+radial_segments = 14
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="cartridge"]
+material = SubResource("steel")
+radius = 0.018
+height = 0.1
+radial_segments = 14
+rings = 4
+
+[sub_resource type="BoxMesh" id="grip"]
+material = SubResource("dark")
+size = Vector3(0.036, 0.13, 0.046)
+
+[node name="Sidekick" type="Node3D"]
+
+[node name="Body" parent="." instance=ExtResource("1_model")]
+transform = Transform3D(-0.165, 0, 0, 0, 0.17, 0, 0, 0, -0.16, 0, -0.017, -0.075)
+
+[node name="Pod" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.136, -0.075)
+mesh = SubResource("pod")
+
+[node name="Cartridge" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.004, -0.15)
+mesh = SubResource("cartridge")
+
+[node name="Grip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.951057, 0.309017, 0, -0.309017, 0.951057, 0, -0.050406, 0.016378)
+mesh = SubResource("grip")
+
+[node name="Muzzle" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0595, -0.219)

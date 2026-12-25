@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BotRoleDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/bot_role_def.gd" id="1_ta5d6"]
+
+[resource]
+script = ExtResource("1_ta5d6")
+key = &"defender"
+display_name = "Defender"
+kind = 0
+preferred_weapon = &"rifle"
+chase_distance = 12.0
+hold_seconds = 0.0
+crouch_at_post = true

@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "painted_grey"
+albedo_color = Color(0.52, 0.54, 0.57, 1)
+roughness = 0.7

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="MapTheme" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/map_theme.gd" id="1_theme"]
+
+[resource]
+script = ExtResource("1_theme")
+theme_name = "sunlit"
+ground_tint = Color(1, 0.98, 0.92, 1)
+surface_tint = Color(1, 0.98, 0.94, 1)
+sky_top = Color(0.14, 0.44, 0.9, 1)
+sky_horizon = Color(0.66, 0.82, 0.95, 1)
+ground_horizon = Color(0.68, 0.69, 0.69, 1)
+ground_bottom = Color(0.49, 0.47, 0.43, 1)
+cloud_cover = 0.3
+cloud_color = Color(1, 1, 0.98, 1)
+cloud_shade = Color(0.66, 0.72, 0.86, 1)
+sun_halo = 0.7
+star_amount = 0.0
+light_color = Color(1, 0.95, 0.8, 1)
+light_energy = 1.06
+sun_height_degrees = 52.0
+sun_turn_degrees = 35.0
+shadow_strength = 1.0
+ambient_color = Color(0.56, 0.68, 0.95, 1)
+ambient_energy = 0.52
+ambient_sky_mix = 0.5
+fog_color = Color(0.74, 0.83, 0.93, 1)
+fog_density = 0.0015
+fog_begin_metres = 35.0
+fog_end_metres = 360.0
+fog_strength = 0.6
+fog_sky = 0.2
+exposure = 1.0
+saturation = 1.12
+contrast = 1.06
+glow_strength = 0.3

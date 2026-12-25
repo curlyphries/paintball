@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/ui/hud_states.gd" id="1_states"]
+
+[node name="HudStates" type="Node"]
+script = ExtResource("1_states")

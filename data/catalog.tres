@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="GameCatalog" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/game_catalog.gd" id="1_catalog"]
+[ext_resource type="Script" path="res://scripts/data/weapon_def.gd" id="2_weapon"]
+[ext_resource type="Resource" path="res://data/weapons/rifle.tres" id="weapon_rifle"]
+[ext_resource type="Resource" path="res://data/weapons/smg.tres" id="weapon_smg"]
+[ext_resource type="Resource" path="res://data/weapons/shotgun.tres" id="weapon_shotgun"]
+[ext_resource type="Resource" path="res://data/weapons/sniper.tres" id="weapon_sniper"]
+[ext_resource type="Resource" path="res://data/weapons/pistol.tres" id="weapon_pistol"]
+[ext_resource type="Script" path="res://scripts/data/bot_profile.gd" id="3_profile"]
+[ext_resource type="Resource" path="res://data/bots/easy.tres" id="bots_easy"]
+[ext_resource type="Resource" path="res://data/bots/normal.tres" id="bots_normal"]
+[ext_resource type="Resource" path="res://data/bots/hard.tres" id="bots_hard"]
+[ext_resource type="Script" path="res://scripts/data/bot_role_def.gd" id="4_role"]
+[ext_resource type="Resource" path="res://data/bots/role_roamer.tres" id="role_roamer"]
+[ext_resource type="Resource" path="res://data/bots/role_defender.tres" id="role_defender"]
+[ext_resource type="Resource" path="res://data/bots/role_flanker.tres" id="role_flanker"]
+[ext_resource type="Resource" path="res://data/bots/role_overwatch.tres" id="role_overwatch"]
+[ext_resource type="Resource" path="res://data/bots/role_hunter.tres" id="role_hunter"]
+[ext_resource type="Resource" path="res://data/bots/role_scout.tres" id="role_scout"]
+[ext_resource type="Resource" path="res://data/bots/role_breacher.tres" id="role_breacher"]
+[ext_resource type="Script" path="res://scripts/data/mode_config.gd" id="5_mode"]
+[ext_resource type="Resource" path="res://data/modes/tdm.tres" id="mode_tdm"]
+[ext_resource type="Resource" path="res://data/modes/elimination.tres" id="mode_elimination"]
+[ext_resource type="Resource" path="res://data/modes/ffa.tres" id="mode_ffa"]
+[ext_resource type="Script" path="res://scripts/data/map_info.gd" id="6_map"]
+[ext_resource type="Resource" path="res://data/maps/warehouse.tres" id="map_warehouse"]
+[ext_resource type="Resource" path="res://data/maps/courtyard.tres" id="map_courtyard"]
+[ext_resource type="Resource" path="res://data/maps/arena.tres" id="map_arena"]
+[ext_resource type="Script" path="res://scripts/data/team_def.gd" id="7_team"]
+[ext_resource type="Resource" path="res://data/teams/red.tres" id="team_red"]
+[ext_resource type="Resource" path="res://data/teams/blue.tres" id="team_blue"]
+[ext_resource type="Resource" path="res://data/returns.tres" id="return_rules"]
+
+[resource]
+script = ExtResource("1_catalog")
+weapons = Array[ExtResource("2_weapon")]([ExtResource("weapon_rifle"), ExtResource("weapon_smg"), ExtResource("weapon_shotgun"), ExtResource("weapon_sniper"), ExtResource("weapon_pistol")])
+bot_profiles = Array[ExtResource("3_profile")]([ExtResource("bots_easy"), ExtResource("bots_normal"), ExtResource("bots_hard")])
+bot_roles = Array[ExtResource("4_role")]([ExtResource("role_roamer"), ExtResource("role_defender"), ExtResource("role_flanker"), ExtResource("role_overwatch"), ExtResource("role_hunter"), ExtResource("role_scout"), ExtResource("role_breacher")])
+modes = Array[ExtResource("5_mode")]([ExtResource("mode_tdm"), ExtResource("mode_elimination"), ExtResource("mode_ffa")])
+maps = Array[ExtResource("6_map")]([ExtResource("map_warehouse"), ExtResource("map_courtyard"), ExtResource("map_arena")])
+teams = Array[ExtResource("7_team")]([ExtResource("team_red"), ExtResource("team_blue")])
+returns = ExtResource("return_rules")

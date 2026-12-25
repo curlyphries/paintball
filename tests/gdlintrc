@@ -1,0 +1,9 @@
+# gdlint settings for test code. Same as the gdlintrc at the top of the repo, except
+# that a test file may hold many public methods (every test_ function is one).
+# tools/lint.sh runs gdlint from inside tests/ so this file is the one it finds.
+excluded_directories: !!set
+  .git: null
+  .godot: null
+max-file-lines: 400
+max-line-length: 100
+max-public-methods: 60

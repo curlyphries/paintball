@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/surface_boards.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/base_color = Color(0.6, 0.43, 0.27, 1)
+shader_parameter/grain_color = Color(0.43, 0.29, 0.17, 1)
+shader_parameter/board_width = 0.26
+shader_parameter/board_length = 3.2
+shader_parameter/upright = true

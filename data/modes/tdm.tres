@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ModeConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/mode_config.gd" id="1_01p7b"]
+
+[resource]
+script = ExtResource("1_01p7b")
+description = "Two teams. Tag the other side."
+score_to_win = 20
+bot_role_mix = Array[StringName]([&"roamer", &"overwatch", &"scout", &"flanker", &"breacher"])

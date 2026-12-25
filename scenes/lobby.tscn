@@ -1,0 +1,260 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/lobby.gd" id="1_lobby"]
+[ext_resource type="Theme" path="res://data/ui/menu_theme.tres" id="2_theme"]
+
+[node name="Lobby" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_lobby")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06, 0.07, 0.1, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="Panel" type="PanelContainer" parent="Margin"]
+layout_mode = 2
+theme_type_variation = &"MenuPanel"
+
+[node name="Column" type="VBoxContainer" parent="Margin/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Margin/Panel/Column"]
+layout_mode = 2
+theme_type_variation = &"MenuTitle"
+text = "PLAY ONLINE"
+
+[node name="Status" type="Label" parent="Margin/Panel/Column"]
+layout_mode = 2
+theme_type_variation = &"StatusText"
+text = "Make a room and share its code, or type a friend's code to join theirs."
+autowrap_mode = 3
+text_overrun_behavior = 3
+max_lines_visible = 2
+
+[node name="Connect" type="VBoxContainer" parent="Margin/Panel/Column"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="NameRow" type="HBoxContainer" parent="Margin/Panel/Column/Connect"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="NameLabel" type="Label" parent="Margin/Panel/Column/Connect/NameRow"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+theme_type_variation = &"RowTitle"
+text = "Your name"
+
+[node name="NameInput" type="LineEdit" parent="Margin/Panel/Column/Connect/NameRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Player"
+max_length = 20
+
+[node name="CodeRow" type="HBoxContainer" parent="Margin/Panel/Column/Connect"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="CodeLabel" type="Label" parent="Margin/Panel/Column/Connect/CodeRow"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+theme_type_variation = &"RowTitle"
+text = "Room code"
+
+[node name="CodeInput" type="LineEdit" parent="Margin/Panel/Column/Connect/CodeRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Six letters and numbers, only needed to join"
+max_length = 6
+
+[node name="ConnectButtons" type="HBoxContainer" parent="Margin/Panel/Column/Connect"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="CreateButton" type="Button" parent="Margin/Panel/Column/Connect/ConnectButtons"]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+text = "Create a room"
+
+[node name="JoinButton" type="Button" parent="Margin/Panel/Column/Connect/ConnectButtons"]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+text = "Join with the code"
+
+[node name="Room" type="VBoxContainer" parent="Margin/Panel/Column"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CodeRow" type="HBoxContainer" parent="Margin/Panel/Column/Room"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="RoomCodeLabel" type="Label" parent="Margin/Panel/Column/Room/CodeRow"]
+layout_mode = 2
+theme_type_variation = &"SummaryText"
+text = "ROOM CODE: ------"
+
+[node name="InviteLinkInput" type="LineEdit" parent="Margin/Panel/Column/Room/CodeRow"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+placeholder_text = "Tell your friends the room code"
+editable = false
+
+[node name="CopyButton" type="Button" parent="Margin/Panel/Column/Room/CodeRow"]
+custom_minimum_size = Vector2(130, 40)
+layout_mode = 2
+text = "Copy code"
+
+[node name="Teams" type="HBoxContainer" parent="Margin/Panel/Column/Room"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Team0" type="PanelContainer" parent="Margin/Panel/Column/Room/Teams"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InfoPanel"
+
+[node name="Box" type="HBoxContainer" parent="Margin/Panel/Column/Room/Teams/Team0"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Margin/Panel/Column/Room/Teams/Team0/Box"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"RowValue"
+text = "RED"
+
+[node name="List" type="GridContainer" parent="Margin/Panel/Column/Room/Teams/Team0/Box"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 2
+
+[node name="JoinButton" type="Button" parent="Margin/Panel/Column/Room/Teams/Team0/Box"]
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+size_flags_vertical = 0
+text = "Join Red"
+
+[node name="Team1" type="PanelContainer" parent="Margin/Panel/Column/Room/Teams"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InfoPanel"
+
+[node name="Box" type="HBoxContainer" parent="Margin/Panel/Column/Room/Teams/Team1"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Margin/Panel/Column/Room/Teams/Team1/Box"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"RowValue"
+text = "BLUE"
+
+[node name="List" type="GridContainer" parent="Margin/Panel/Column/Room/Teams/Team1/Box"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 2
+
+[node name="JoinButton" type="Button" parent="Margin/Panel/Column/Room/Teams/Team1/Box"]
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+size_flags_vertical = 0
+text = "Join Blue"
+
+[node name="Undecided" type="Label" parent="Margin/Panel/Column/Room"]
+layout_mode = 2
+theme_type_variation = &"RowHint"
+autowrap_mode = 3
+
+[node name="HostOptions" type="GridContainer" parent="Margin/Panel/Column/Room"]
+layout_mode = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="HostButtons" type="HBoxContainer" parent="Margin/Panel/Column/Room"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ShuffleButton" type="Button" parent="Margin/Panel/Column/Room/HostButtons"]
+custom_minimum_size = Vector2(200, 44)
+layout_mode = 2
+text = "Shuffle teams"
+
+[node name="BalanceButton" type="Button" parent="Margin/Panel/Column/Room/HostButtons"]
+custom_minimum_size = Vector2(200, 44)
+layout_mode = 2
+text = "Auto-balance"
+
+[node name="Summary" type="Label" parent="Margin/Panel/Column/Room"]
+layout_mode = 2
+theme_type_variation = &"RowTitle"
+autowrap_mode = 3
+
+[node name="Spacer" type="Control" parent="Margin/Panel/Column"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Footer" type="HBoxContainer" parent="Margin/Panel/Column"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="BackButton" type="Button" parent="Margin/Panel/Column/Footer"]
+custom_minimum_size = Vector2(170, 48)
+layout_mode = 2
+text = "Back"
+
+[node name="FooterNote" type="Label" parent="Margin/Panel/Column/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"RowHint"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TakeOverButton" type="Button" parent="Margin/Panel/Column/Footer"]
+visible = false
+custom_minimum_size = Vector2(230, 48)
+layout_mode = 2
+text = "Take over as host"
+
+[node name="StartButton" type="Button" parent="Margin/Panel/Column/Footer"]
+custom_minimum_size = Vector2(230, 48)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "START MATCH"

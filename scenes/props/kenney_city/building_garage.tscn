@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/kits/kenney_city/building-garage.glb" id="ext1"]
+[ext_resource type="Shape3D" path="res://assets/kits/kenney_city/collision/building_garage.res" id="ext2"]
+
+[node name="BuildingGarage" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("ext1")]
+transform = Transform3D(-8.5, 0, -7.430936e-07, 0, 8.5, 0, 7.430936e-07, 0, -8.5, 0, 0, 0)
+
+[node name="Solid1" type="CollisionShape3D" parent="."]
+shape = ExtResource("ext2")

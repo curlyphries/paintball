@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/kits/kaykit_medieval/wheelbarrow.gltf" id="ext1"]
+
+[sub_resource type="BoxShape3D" id="sub2"]
+size = Vector3(0.952, 0.7536, 2.0228)
+
+[node name="Wheelbarrow" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("ext1")]
+transform = Transform3D(-4, 0, -3.496911e-07, 0, 4, 0, 3.496911e-07, 0, -4, 0, 0, 0.1602)
+
+[node name="Solid1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3768, 0)
+shape = SubResource("sub2")

@@ -1,0 +1,19 @@
+{
+  "name": "paintball-arena-relay",
+  "version": "1.0.0",
+  "description": "The WebSocket relay of Paintball Arena: rooms, room codes, and passing each player's messages on. Runs on Node 18 or newer.",
+  "private": true,
+  "license": "MIT",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node test.js && node test-fuzz.js"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

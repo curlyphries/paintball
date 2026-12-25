@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/kits/built/mesh/delivery_van_white.res" id="ext1"]
+
+[sub_resource type="BoxShape3D" id="sub2"]
+size = Vector3(2.1, 2.05, 3.4)
+
+[sub_resource type="BoxShape3D" id="sub3"]
+size = Vector3(2, 0.85, 1.9)
+
+[sub_resource type="BoxShape3D" id="sub4"]
+size = Vector3(1.9, 0.75, 1.25)
+
+[node name="DeliveryVanWhite" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="MeshInstance3D" parent="."]
+mesh = ExtResource("ext1")
+
+[node name="Solid1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0.9)
+shape = SubResource("sub2")
+
+[node name="Solid2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -1.75)
+shape = SubResource("sub3")
+
+[node name="Solid3" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, -1.45)
+shape = SubResource("sub4")

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="WeaponDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/weapon_def.gd" id="1_euj80"]
+[ext_resource type="AudioStream" path="res://assets/audio/shoot_pistol.ogg" id="2_k642q"]
+[ext_resource type="PackedScene" path="res://scenes/markers/shotgun.tscn" id="9_model"]
+
+[resource]
+script = ExtResource("1_euj80")
+key = &"shotgun"
+recoil_kick = 0.02
+paint_color = Color(1, 0, 0, 1)
+good_range_min = 2.0
+good_range_max = 9.0
+shot_sound = ExtResource("2_k642q")
+shot_pitch = 0.6
+zoom_fov = 64.0
+model = ExtResource("9_model")
+fire_interval = 0.7
+magazine = 6
+reload_time = 1.8
+muzzle_speed = 60.0
+pellets = 8
+spread = 0.075
+range_metres = 15.0
+move_scale = 1.04
+drop = 8.0
+drag = 0.8
+display_name = "Confetti"
+class_word = "Close-up scatter"
+blurb = "Eight balls a pull. Great up close and no use far away."

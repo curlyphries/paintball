@@ -1,0 +1,85 @@
+name: Release
+
+# Pushing a tag that starts with "v", such as v1.0.0, puts the game on the repository's
+# releases page as three zips: for the browser, for Linux and for Windows. Only if every
+# check passes.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+
+  build:
+    name: Build the zips
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/godot
+        with:
+          templates: web_nothreads_release.zip linux_release.x86_64 windows_release_x86_64.exe
+
+      - name: Export for the browser, Linux and Windows
+        run: |
+          mkdir -p export/web export/linux export/windows
+          # A fresh checkout has no import cache yet, and Godot needs one to find the scripts.
+          godot --headless --path . --import || true
+          godot --headless --path . --export-release "Web" export/web/index.html
+          godot --headless --path . --export-release "Linux" export/linux/paintball-arena.x86_64
+          godot --headless --path . --export-release "Windows" export/windows/paintball-arena.exe
+          test -s export/web/index.pck
+          test -s export/linux/paintball-arena.x86_64
+          test -s export/windows/paintball-arena.exe
+
+      # The game's own licence and Godot's have to go along with every copy.
+      - name: Zip them, with the licences
+        run: |
+          version="$(godot --version | sed 's/\.stable.*//')"
+          for file in LICENSE COPYRIGHT; do
+            curl -sSfL --retry 3 -o "export/GODOT_$file.txt" "https://raw.githubusercontent.com/godotengine/godot/$version-stable/$file.txt"
+          done
+          for system in web linux windows; do
+            cp LICENSE CREDITS.md export/GODOT_LICENSE.txt export/GODOT_COPYRIGHT.txt "export/$system/"
+            (cd "export/$system" && zip -q -r "../paintball-arena-$system.zip" .)
+          done
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: zips
+          path: export/*.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  # The one job that may write to the repository, and all it does is make the release.
+  publish:
+    name: Put them on the releases page
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: zips
+          path: zips
+
+      - name: Make the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # A tag that was moved to another commit has its release already. Then the zips in it
+        # are replaced, or they would be the old game.
+        run: |
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" zips/*.zip --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" zips/*.zip --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+          fi

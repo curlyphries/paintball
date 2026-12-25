@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/kits/kenney_racing/vehicle-truck-green.glb" id="ext1"]
+[ext_resource type="Shape3D" path="res://assets/kits/kenney_racing/collision/truck_green.res" id="ext2"]
+
+[node name="TruckGreen" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("ext1")]
+transform = Transform3D(-1.6, 0, -1.3987645e-07, 0, 1.6, 0, 1.3987645e-07, 0, -1.6, 1.1920929e-07, -2.9802322e-08, 0.07768011)
+
+[node name="Solid1" type="CollisionShape3D" parent="."]
+shape = ExtResource("ext2")

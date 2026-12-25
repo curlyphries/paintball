@@ -1,0 +1,57 @@
+# The game and its relay on a server of your own, each in a container. ./deploy.sh starts
+# them. The settings are explained in .env.example, and docs/hosting.md has the rest: how to
+# let friends in, updating, and doing without Docker.
+
+# Each container keeps at most three log files of 10 MB. Without a limit Docker keeps
+# every line for ever and the disk fills up.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  relay:
+    build: ./server
+    ports:
+      # Players reach the relay through the web container's /ws path, so the relay's own
+      # port is only published on this machine. Set RELAY_BIND=0.0.0.0 to open it wider.
+      - "${RELAY_BIND:-127.0.0.1}:${RELAY_PORT:-9090}:9090"
+    restart: unless-stopped
+    # A small helper as the container's first program, so "stop" ends the relay at once.
+    init: true
+    environment:
+      - PORT=9090
+      # Every address inside the container. A loopback bind in there can't be reached
+      # through the port mapping.
+      - HOST=0.0.0.0
+      # Whose x-real-ip header the relay believes: the web container next to it, which
+      # sits in Docker's private range. From anyone else the header is ignored.
+      - TRUSTED_PROXIES=${TRUSTED_PROXIES:-172.16.0.0/12}
+      # Passed on from .env when you set them there. Left empty, the relay keeps its own
+      # defaults: 50 rooms and 1,000 connections.
+      - MAX_ROOMS=${MAX_ROOMS:-}
+      - MAX_CONNECTIONS=${MAX_CONNECTIONS:-}
+    logging: *logging
+
+  # Serves the exported game, and passes /ws on to the relay.
+  web:
+    image: nginx:alpine
+    ports:
+      # This machine only, unless WEB_BIND says otherwise: from anywhere else a browser
+      # wants https, and the https server you put in front reaches it here.
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8080}:80"
+    volumes:
+      # The game has to be there already. Docker would otherwise make an empty folder that
+      # belongs to root, and the export could not write into it.
+      - type: bind
+        source: ./export/web
+        target: /usr/share/nginx/html
+        read_only: true
+        bind:
+          create_host_path: false
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped
+    depends_on:
+      - relay
+    logging: *logging

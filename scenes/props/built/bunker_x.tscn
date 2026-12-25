@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/kits/built/mesh/bunker_x.res" id="ext1"]
+
+[sub_resource type="BoxShape3D" id="sub2"]
+size = Vector3(2.3, 1.95, 0.6)
+
+[sub_resource type="BoxShape3D" id="sub3"]
+size = Vector3(2.3, 1.95, 0.6)
+
+[node name="BunkerX" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="MeshInstance3D" parent="."]
+mesh = ExtResource("ext1")
+
+[node name="Solid1" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 0.975, 0)
+shape = SubResource("sub2")
+
+[node name="Solid2" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 0.975, 0)
+shape = SubResource("sub3")

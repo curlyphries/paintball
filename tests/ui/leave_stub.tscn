@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/ui/leave_stub.gd" id="1_stub"]
+
+[node name="LeaveStub" type="Node"]
+script = ExtResource("1_stub")

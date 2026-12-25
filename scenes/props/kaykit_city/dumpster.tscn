@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/kits/kaykit_city/dumpster.gltf" id="ext1"]
+
+[sub_resource type="BoxShape3D" id="sub2"]
+size = Vector3(2.7168005, 1.52304, 1.6934402)
+
+[node name="Dumpster" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("ext1")]
+transform = Transform3D(-4.8, 0, -4.1962934e-07, 0, 4.8, 0, 4.1962934e-07, 0, -4.8, -1.1920929e-07, 0, 0)
+
+[node name="Solid1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76152, 0)
+shape = SubResource("sub2")

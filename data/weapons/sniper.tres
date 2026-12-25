@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="WeaponDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/weapon_def.gd" id="1_64gn2"]
+[ext_resource type="AudioStream" path="res://assets/audio/shoot_rifle.ogg" id="2_clbyo"]
+[ext_resource type="PackedScene" path="res://scenes/markers/sniper.tscn" id="9_model"]
+
+[resource]
+script = ExtResource("1_64gn2")
+key = &"sniper"
+magazine = 5
+spread = 0.0
+recoil_kick = 0.0215
+paint_color = Color(0.627451, 0.1254902, 0.9411765, 1)
+good_range_min = 15.0
+good_range_max = 45.0
+shot_sound = ExtResource("2_clbyo")
+shot_pitch = 0.7
+model = ExtResource("9_model")
+fire_interval = 1.0
+reload_time = 2.2
+muzzle_speed = 160.0
+range_metres = 110.0
+zoom_fov = 22.0
+scope = true
+move_scale = 0.92
+drop = 3.0
+drag = 0.05
+display_name = "Stargazer"
+class_word = "Scoped long shot"
+blurb = "Scoped. One ball, a very long way. Slow on your feet."

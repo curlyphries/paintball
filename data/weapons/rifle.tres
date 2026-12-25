@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="WeaponDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/weapon_def.gd" id="1_tu66a"]
+[ext_resource type="AudioStream" path="res://assets/audio/shoot_rifle.ogg" id="2_sv242"]
+[ext_resource type="PackedScene" path="res://scenes/markers/rifle.tscn" id="9_model"]
+
+[resource]
+script = ExtResource("1_tu66a")
+key = &"rifle"
+magazine = 30
+spread = 0.005
+recoil_kick = 0.01025
+paint_color = Color(0, 1, 0, 1)
+good_range_min = 6.0
+shot_sound = ExtResource("2_sv242")
+model = ExtResource("9_model")
+fire_interval = 0.13
+reload_time = 1.5
+muzzle_speed = 90.0
+range_metres = 50.0
+zoom_fov = 50.0
+good_range_max = 32.0
+drop = 6.5
+drag = 0.3
+display_name = "Trailblazer"
+class_word = "All-rounder"
+blurb = "Steady at any distance. Easy to learn."

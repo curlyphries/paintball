@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/kits/kaykit_restaurant/fridge_A.gltf" id="ext1"]
+
+[sub_resource type="BoxShape3D" id="sub2"]
+size = Vector3(1.600005, 2.0000021, 1.7920002)
+
+[node name="Fridge" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("ext1")]
+transform = Transform3D(-0.8, 0, -6.9938224e-08, 0, 0.8, 0, 6.9938224e-08, 0, -0.8, 2.4437904e-06, 2.0861626e-06, 0.096000016)
+
+[node name="Solid1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0000011, 5.9604645e-08)
+shape = SubResource("sub2")

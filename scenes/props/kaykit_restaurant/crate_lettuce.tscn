@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/kits/kaykit_restaurant/crate_lettuce.gltf" id="ext1"]
+
+[sub_resource type="BoxShape3D" id="sub2"]
+size = Vector3(1.2000002, 0.59886, 1.2000002)
+
+[node name="CrateLettuce" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("ext1")]
+transform = Transform3D(-0.6, 0, -5.2453668e-08, 0, 0.6, 0, 5.2453668e-08, 0, -0.6, 0, 0, 0)
+
+[node name="Solid1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29943, 0)
+shape = SubResource("sub2")

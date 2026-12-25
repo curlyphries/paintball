@@ -1,0 +1,91 @@
+name: Tests
+
+# Checks everything pushed to main and every pull request: the code, the game, the relay, and
+# that the game still exports and starts in a browser. It holds no secret and sends the game
+# nowhere.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  # Style, layers, import, unit tests, maps, menus, the relay's own tests, matches with bots
+  # only and an online match. tools/run_tests.sh is the same thing you run on your computer.
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      # Seconds one Godot run may take. The first import on a fresh checkout is the slow one.
+      GODOT_TIMEOUT: "900"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/godot
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install gdlint and gdformat
+        run: pip install "gdtoolkit==4.8.0"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Run everything
+        run: tools/run_tests.sh
+
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: logs
+          path: .logs/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # The way it goes on somebody's own server: ./deploy.sh in a fresh clone, then a real
+  # browser opens the game and gets into a match.
+  web:
+    name: Web export
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/godot
+        with:
+          templates: web_nothreads_release.zip
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Export the game and start the server
+        run: ./deploy.sh
+
+      - name: Get into a match in a browser
+        run: node tests/web/play_check.js http://localhost:8080
+
+      - name: Build the image that holds everything
+        run: docker build -t paintball .
+
+      - name: Keep the log and the picture
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: web
+          path: |
+            .logs/
+            .shots/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14

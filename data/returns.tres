@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ReturnRules" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/return_rules.gd" id="1_returns"]
+
+[resource]
+script = ExtResource("1_returns")
+protection_seconds = 2.0
+enemy_distance = 18.0
+sight_distance = 70.0
+sight_height = 1.2
+base_margin = 2.0
+tag_spot_distance = 8.0
+crowd_distance = 2.5
+claim_seconds = 2.0
+place_spacing = 4.0
+claim_slack = 2.5

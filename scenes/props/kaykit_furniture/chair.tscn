@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/kits/kaykit_furniture/chair_A.gltf" id="ext1"]
+
+[sub_resource type="BoxShape3D" id="sub2"]
+size = Vector3(0.52500004, 0.88080996, 0.59157)
+
+[node name="Chair" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("ext1")]
+transform = Transform3D(-0.7, 0, -6.119594e-08, 0, 0.7, 0, 6.119594e-08, 0, -0.7, 0, 0, -0.033284992)
+
+[node name="Solid1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44040498, 0)
+shape = SubResource("sub2")

@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/ground_asphalt.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/base_color = Color(0.23, 0.23, 0.25, 1)
+shader_parameter/worn_color = Color(0.32, 0.32, 0.33, 1)
+shader_parameter/tar_color = Color(0.15, 0.15, 0.17, 1)

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BotRoleDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/bot_role_def.gd" id="1_clbb2"]
+
+[resource]
+script = ExtResource("1_clbb2")
+preferred_weapon = &"rifle"
+sprint_to_objective = true

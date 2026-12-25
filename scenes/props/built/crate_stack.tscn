@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/kits/built/mesh/crate_stack.res" id="ext1"]
+
+[sub_resource type="BoxShape3D" id="sub2"]
+size = Vector3(1.4399999, 1.4399999, 1.4399999)
+
+[sub_resource type="BoxShape3D" id="sub3"]
+size = Vector3(0.96, 0.96, 0.96)
+
+[sub_resource type="BoxShape3D" id="sub4"]
+size = Vector3(0.96, 0.96, 0.96)
+
+[sub_resource type="BoxShape3D" id="sub5"]
+size = Vector3(0.57600003, 0.57600003, 0.57600003)
+
+[node name="CrateStack" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="MeshInstance3D" parent="."]
+mesh = ExtResource("ext1")
+
+[node name="Solid1" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, -0.3, 0.75, 0)
+shape = SubResource("sub2")
+
+[node name="Solid2" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.9781476, 0, -0.2079117, 0, 1, 0, 0.2079117, 0, 0.9781476, 1.05, 0.5, 0.2)
+shape = SubResource("sub3")
+
+[node name="Solid3" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, -0.35, 1.94, 0.05)
+shape = SubResource("sub4")
+
+[node name="Solid4" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 1, 1.26, 0.15)
+shape = SubResource("sub5")

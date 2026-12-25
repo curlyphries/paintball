@@ -1,0 +1,62 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/blaster_repeater.glb" id="1_model"]
+
+[sub_resource type="StandardMaterial3D" id="paint"]
+albedo_color = Color(0.22, 0.76, 0.82, 1)
+
+[sub_resource type="StandardMaterial3D" id="steel"]
+albedo_color = Color(0.55, 0.58, 0.68, 1)
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+albedo_color = Color(0.24, 0.24, 0.28, 1)
+
+[sub_resource type="CapsuleMesh" id="hopper"]
+material = SubResource("paint")
+radius = 0.036
+height = 0.19
+radial_segments = 14
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="tank"]
+material = SubResource("steel")
+radius = 0.03
+height = 0.15
+radial_segments = 14
+rings = 4
+
+[sub_resource type="CylinderMesh" id="stinger"]
+material = SubResource("paint")
+top_radius = 0.014
+bottom_radius = 0.062
+height = 0.115
+radial_segments = 16
+rings = 0
+
+[sub_resource type="BoxMesh" id="grip"]
+material = SubResource("dark")
+size = Vector3(0.036, 0.115, 0.05)
+
+[node name="Hornet" type="Node3D"]
+
+[node name="Body" parent="." instance=ExtResource("1_model")]
+transform = Transform3D(-0.15, 0, 0, 0, 0.185, 0, 0, 0, -0.15, 0, -0.0185, -0.07)
+
+[node name="Hopper" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.469472, -0.882948, 0, 0.882948, 0.469472, 0, 0.166, -0.024)
+mesh = SubResource("hopper")
+
+[node name="Tank" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, -0.165)
+mesh = SubResource("tank")
+
+[node name="Stinger" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.065, -0.2625)
+mesh = SubResource("stinger")
+
+[node name="Grip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.970296, 0.241922, 0, -0.241922, 0.970296, 0, -0.044148, 0.011007)
+mesh = SubResource("grip")
+
+[node name="Muzzle" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, -0.32)

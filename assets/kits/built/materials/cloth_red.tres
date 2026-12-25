@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "cloth_red"
+albedo_color = Color(0.82, 0.14, 0.18, 1.0)
+roughness = 0.9

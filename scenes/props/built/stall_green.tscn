@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/kits/built/mesh/stall_green.res" id="ext1"]
+
+[sub_resource type="CylinderShape3D" id="sub2"]
+height = 2.7
+radius = 0.06
+
+[sub_resource type="CylinderShape3D" id="sub3"]
+height = 2.3
+radius = 0.06
+
+[sub_resource type="CylinderShape3D" id="sub4"]
+height = 2.7
+radius = 0.06
+
+[sub_resource type="CylinderShape3D" id="sub5"]
+height = 2.3
+radius = 0.06
+
+[sub_resource type="BoxShape3D" id="sub6"]
+size = Vector3(3.2, 1, 0.45)
+
+[sub_resource type="BoxShape3D" id="sub7"]
+size = Vector3(3.2, 2.3, 0.06)
+
+[sub_resource type="BoxShape3D" id="sub8"]
+size = Vector3(3.5, 0.08, 2.7)
+
+[node name="StallGreen" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="MeshInstance3D" parent="."]
+mesh = ExtResource("ext1")
+
+[node name="Solid1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 1.35, -1)
+shape = SubResource("sub2")
+
+[node name="Solid2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 1.15, 1)
+shape = SubResource("sub3")
+
+[node name="Solid3" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.35, -1)
+shape = SubResource("sub4")
+
+[node name="Solid4" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.15, 1)
+shape = SubResource("sub5")
+
+[node name="Solid5" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.9)
+shape = SubResource("sub6")
+
+[node name="Solid6" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 1)
+shape = SubResource("sub7")
+
+[node name="Solid7" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.985996, -0.16676876, 0, 0.16676876, 0.985996, 0, 2.52, -0.18)
+shape = SubResource("sub8")

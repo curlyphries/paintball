@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/kits/kenney_racing/decoration-forest.glb" id="ext1"]
+[ext_resource type="Shape3D" path="res://assets/kits/kenney_racing/collision/forest_tile.res" id="ext2"]
+
+[node name="ForestTile" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("ext1")]
+transform = Transform3D(-1.6, 0, -1.3987645e-07, 0, 1.6, 0, 1.3987645e-07, 0, -1.6, -9.536743e-07, 0, 9.536743e-07)
+
+[node name="Solid1" type="CollisionShape3D" parent="."]
+shape = ExtResource("ext2")

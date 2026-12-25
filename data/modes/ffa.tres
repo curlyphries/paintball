@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ModeConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/mode_config.gd" id="1_orjys"]
+
+[resource]
+script = ExtResource("1_orjys")
+key = &"ffa"
+display_name = "Free-for-All"
+description = "Everyone for themselves."
+kind = 2
+team_size = 4
+score_to_win = 0
+paint_persists = false

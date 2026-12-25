@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BotProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/bot_profile.gd" id="1_vibjn"]
+
+[resource]
+script = ExtResource("1_vibjn")
+accuracy_min = 0.45
+accuracy_max = 0.65
+reaction_min = 0.55
+reaction_max = 0.95
+hearing_range = 40.0
+wasted_ball_margin = 0.6
+hide_seconds_min = 1.5
+hide_seconds_max = 2.5
+chase_notice_factor = 2.5
+helpers = 2
+push_chance = 0.6
+hunts_late_in_round = true
+description = "Bots aim well and tell each other where you are. A fair fight."

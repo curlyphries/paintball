@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BotRoleDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/bot_role_def.gd" id="1_brchr"]
+
+[resource]
+script = ExtResource("1_brchr")
+key = &"breacher"
+display_name = "Breacher"
+preferred_weapon = &"shotgun"
+sprint_to_objective = true
+chase_distance = 20.0
+hold_seconds = 0.6

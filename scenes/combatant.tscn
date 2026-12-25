@@ -1,0 +1,55 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/combatant.gd" id="1_body"]
+[ext_resource type="Script" path="res://scripts/actors/mover.gd" id="2_mover"]
+[ext_resource type="Script" path="res://scripts/actors/navigator.gd" id="3_nav"]
+[ext_resource type="Script" path="res://scripts/actors/weapon_mount.gd" id="4_weapon"]
+[ext_resource type="Script" path="res://scripts/actors/character_animator.gd" id="5_anim"]
+[ext_resource type="Script" path="res://scripts/actors/team_skin.gd" id="6_skin"]
+[ext_resource type="PackedScene" path="res://assets/models/character.glb" id="7_character"]
+[ext_resource type="Script" path="res://scripts/actors/marker_model.gd" id="8_marker"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.35
+height = 1.8
+
+[node name="Combatant" type="CharacterBody3D" groups=["combatant"]]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_body")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Rig" parent="Model" instance=ExtResource("7_character")]
+transform = Transform3D(-1.5, 0, 0, 0, 1.5, 0, 0, 0, -1.5, 0, 0, 0)
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="WeaponMount" type="Node3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.35, -0.4)
+script = ExtResource("4_weapon")
+
+[node name="WeaponModel" type="Node3D" parent="Head/WeaponMount"]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+script = ExtResource("8_marker")
+
+[node name="Mover" type="Node" parent="."]
+script = ExtResource("2_mover")
+
+[node name="Navigator" type="Node" parent="."]
+script = ExtResource("3_nav")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_height_offset = 0.1
+path_search_max_polygons = 0
+
+[node name="CharacterAnimator" type="Node" parent="."]
+script = ExtResource("5_anim")
+
+[node name="TeamSkin" type="Node" parent="."]
+script = ExtResource("6_skin")

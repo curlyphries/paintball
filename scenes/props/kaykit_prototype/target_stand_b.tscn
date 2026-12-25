@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/kits/kaykit_prototype/target_stand_B.gltf" id="ext1"]
+[ext_resource type="Shape3D" path="res://assets/kits/kaykit_prototype/collision/target_stand_a.res" id="ext2"]
+
+[node name="TargetStandB" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("ext1")]
+transform = Transform3D(-0.8, 0, -6.9938224e-08, 0, 0.8, 0, 6.9938224e-08, 0, -0.8, -2.9802322e-08, 0, -0.28)
+
+[node name="Solid1" type="CollisionShape3D" parent="."]
+shape = ExtResource("ext2")

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BotProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/bot_profile.gd" id="1_t176b"]
+
+[resource]
+script = ExtResource("1_t176b")
+key = &"easy"
+description = "Bots are slow to notice you and miss a lot. Good for learning."
+display_name = "Easy"
+accuracy_min = 0.3
+accuracy_max = 0.5
+lead_factor = 0.25
+fire_interval_mult = 1.6
+reaction_min = 0.9
+reaction_max = 1.4
+sight_range = 32.0
+engage_range = 24.0
+vision_cone_deg = 120.0
+hearing_range = 25.0
+memory_seconds = 2.0
+callout_delay = 1.5
+chase_notice_factor = 1.6
+helpers = 1
+push_chance = 0.0
+hide_seconds_min = 2.0
+hide_seconds_max = 4.0
+hunts_late_in_round = false
+wasted_ball_margin = 1000.0

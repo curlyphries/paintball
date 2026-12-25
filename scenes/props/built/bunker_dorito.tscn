@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/kits/built/mesh/bunker_dorito.res" id="ext1"]
+
+[sub_resource type="ConvexPolygonShape3D" id="sub2"]
+points = PackedVector3Array(0, 1.95, 0, -1.0470247, 0, 0.6045, 1.0470247, 0, 0.6045, 1.480598e-16, 0, -1.209)
+
+[node name="BunkerDorito" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="MeshInstance3D" parent="."]
+mesh = ExtResource("ext1")
+
+[node name="Solid1" type="CollisionShape3D" parent="."]
+shape = SubResource("sub2")

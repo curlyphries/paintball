@@ -1,0 +1,8 @@
+# gdformat settings: tabs, 100 characters a line. Run through tools/lint.sh.
+excluded_directories: !!set
+  .git: null
+  .godot: null
+  addons: null
+line_length: 100
+safety_checks: null
+use_spaces: null

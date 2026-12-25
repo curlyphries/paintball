@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ModeConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/mode_config.gd" id="1_kh2s7"]
+
+[resource]
+script = ExtResource("1_kh2s7")
+key = &"elimination"
+display_name = "Last Team Standing"
+description = "Get tagged and you're out until the next round. Last team standing takes it."
+kind = 1
+team_size = 4
+score_to_win = 0
+time_limit_seconds = 0
+respawn_policy = 1
+paint_persists = false
+round_seconds = 120
+round_over_seconds = 4.0
+bot_role_mix = Array[StringName]([&"roamer", &"overwatch", &"scout", &"flanker", &"breacher"])

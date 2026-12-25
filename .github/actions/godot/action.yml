@@ -1,0 +1,49 @@
+name: Set up Godot
+description: Puts Godot on the PATH, and the export templates you name where Godot looks for them.
+
+inputs:
+  version:
+    description: Which Godot. Every job uses this one, so a new version is set here and nowhere else.
+    default: "4.6.2"
+  templates:
+    description: The files to take out of Godot's export templates, with spaces between them.
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Look for a copy from an earlier run
+      uses: actions/cache@v6
+      with:
+        path: |
+          ~/godot
+          ~/.local/share/godot/export_templates
+        key: godot-${{ inputs.version }}-${{ inputs.templates }}
+
+    - name: Download what is missing
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+        TEMPLATES: ${{ inputs.templates }}
+      run: |
+        from="https://github.com/godotengine/godot/releases/download/${VERSION}-stable"
+        if [ ! -x "$HOME/godot/godot" ]; then
+          curl -sSfL --retry 3 -o "$RUNNER_TEMP/godot.zip" "$from/Godot_v${VERSION}-stable_linux.x86_64.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          mkdir -p "$HOME/godot"
+          mv "$RUNNER_TEMP/godot/Godot_v${VERSION}-stable_linux.x86_64" "$HOME/godot/godot"
+          chmod +x "$HOME/godot/godot"
+        fi
+        folder="$HOME/.local/share/godot/export_templates/${VERSION}.stable"
+        missing=()
+        for name in $TEMPLATES; do
+          [ -f "$folder/$name" ] || missing+=("templates/$name")
+        done
+        if [ "${#missing[@]}" -gt 0 ]; then
+          # The templates for every system come in one package of more than 1 GB.
+          curl -sSfL --retry 3 -o "$RUNNER_TEMP/templates.tpz" "$from/Godot_v${VERSION}-stable_export_templates.tpz"
+          mkdir -p "$folder"
+          unzip -q -j "$RUNNER_TEMP/templates.tpz" "${missing[@]}" -d "$folder"
+          rm "$RUNNER_TEMP/templates.tpz"
+        fi
+        echo "$HOME/godot" >> "$GITHUB_PATH"

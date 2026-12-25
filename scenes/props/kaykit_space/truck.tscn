@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/kits/kaykit_space/spacetruck.gltf" id="ext1"]
+[ext_resource type="Shape3D" path="res://assets/kits/kaykit_space/collision/truck.res" id="ext2"]
+
+[node name="Truck" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("ext1")]
+transform = Transform3D(-4.8, 0, -4.1962934e-07, 0, 4.8, 0, 4.1962934e-07, 0, -4.8, 0, 0.37400258, 0.0055196285)
+
+[node name="Solid1" type="CollisionShape3D" parent="."]
+shape = ExtResource("ext2")

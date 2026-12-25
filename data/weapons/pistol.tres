@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="WeaponDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/weapon_def.gd" id="1_ihp4e"]
+[ext_resource type="AudioStream" path="res://assets/audio/shoot_pistol.ogg" id="2_a40w6"]
+[ext_resource type="PackedScene" path="res://scenes/markers/pistol.tscn" id="9_model"]
+
+[resource]
+script = ExtResource("1_ihp4e")
+good_range_min = 3.0
+shot_sound = ExtResource("2_a40w6")
+zoom_fov = 60.0
+model = ExtResource("9_model")
+fire_interval = 0.22
+reload_time = 1.0
+muzzle_speed = 70.0
+spread = 0.008
+range_metres = 32.0
+recoil_kick = 0.012
+move_scale = 1.05
+sidearm = true
+good_range_max = 20.0
+drop = 7.0
+drag = 0.5
+display_name = "Sidekick"
+class_word = "Backup"
+blurb = "Your backup. Quick to draw and quick to reload."

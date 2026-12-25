@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MapInfo" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/map_info.gd" id="1_0taqe"]
+
+[resource]
+script = ExtResource("1_0taqe")
+key = &"warehouse"
+display_name = "Warehouse"
+description = "A big indoor warehouse: rack aisles, offices upstairs and The Silo."
+scene_path = "res://scenes/maps/warehouse.tscn"
+supported_modes = Array[StringName]([&"tdm", &"elimination", &"ffa"])

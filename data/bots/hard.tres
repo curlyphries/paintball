@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BotProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/bot_profile.gd" id="1_ajb66"]
+
+[resource]
+script = ExtResource("1_ajb66")
+key = &"hard"
+description = "Bots react fast, aim ahead of you as you run and hit most shots. Use cover."
+display_name = "Hard"
+accuracy_min = 0.6
+accuracy_max = 0.85
+lead_factor = 0.85
+fire_interval_mult = 1.0
+reaction_min = 0.3
+reaction_max = 0.55
+sight_range = 45.0
+engage_range = 38.0
+vision_cone_deg = 180.0
+hearing_range = 60.0
+memory_seconds = 6.0
+callout_delay = 0.2
+wasted_ball_margin = 0.6
+hide_seconds_min = 1.5
+hide_seconds_max = 2.5
+chase_notice_factor = 2.5
+helpers = 2
+push_chance = 0.85
+hunts_late_in_round = true

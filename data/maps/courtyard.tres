@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MapInfo" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/map_info.gd" id="1_34cx8"]
+
+[resource]
+script = ExtResource("1_34cx8")
+key = &"courtyard"
+display_name = "Courtyard"
+description = "A grand walled garden: the Fountain, raised terraces, a market and arcades."
+scene_path = "res://scenes/maps/courtyard.tscn"
+supported_modes = Array[StringName]([&"tdm", &"elimination", &"ffa"])
+max_team_size = 5

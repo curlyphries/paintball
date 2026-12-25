@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="TeamDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/team_def.gd" id="1_kyrig"]
+
+[resource]
+script = ExtResource("1_kyrig")
+display_name = "Blue"
+color = Color(0.24313726, 0.3882353, 0.8666667, 1)

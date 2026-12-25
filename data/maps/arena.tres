@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MapInfo" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/map_info.gd" id="1_weapv"]
+
+[resource]
+script = ExtResource("1_weapv")
+key = &"arena"
+display_name = "Arena"
+description = "A round neon arena at night: the Spire, two rings and tunnels beneath."
+scene_path = "res://scenes/maps/arena.tscn"
+supported_modes = Array[StringName]([&"tdm", &"elimination", &"ffa"])

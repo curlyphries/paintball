@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="RoomChoiceRules" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/room_choice_rules.gd" id="1_room"]
+
+[resource]
+script = ExtResource("1_room")
+length_minutes = Dictionary[StringName, PackedInt32Array]({
+&"tdm": PackedInt32Array(3, 5, 8, 10, 15, 20),
+&"elimination": PackedInt32Array(1, 2, 3),
+&"ffa": PackedInt32Array(3, 5, 8, 10, 15, 20)
+})
+score_steps = Dictionary[StringName, PackedInt32Array]({
+&"tdm": PackedInt32Array(10, 20, 30, 50, 75),
+&"elimination": PackedInt32Array(2, 3, 5),
+&"ffa": PackedInt32Array(10, 15, 25, 40)
+})
+score_words = Dictionary[StringName, String]({
+&"tdm": "tag",
+&"elimination": "round",
+&"ffa": "tag"
+})

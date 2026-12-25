@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BotRoleDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/bot_role_def.gd" id="1_scout"]
+
+[resource]
+script = ExtResource("1_scout")
+key = &"scout"
+display_name = "Scout"
+preferred_weapon = &"smg"
+sprint_to_objective = true
+hold_seconds = 0.6

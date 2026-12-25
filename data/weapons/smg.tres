@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="WeaponDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/weapon_def.gd" id="1_xeyu3"]
+[ext_resource type="AudioStream" path="res://assets/audio/shoot_rifle.ogg" id="2_x5fss"]
+[ext_resource type="PackedScene" path="res://scenes/markers/smg.tscn" id="9_model"]
+
+[resource]
+script = ExtResource("1_xeyu3")
+key = &"smg"
+recoil_kick = 0.0098
+paint_color = Color(0, 1, 1, 1)
+good_range_min = 3.0
+good_range_max = 16.0
+shot_sound = ExtResource("2_x5fss")
+shot_pitch = 1.3
+model = ExtResource("9_model")
+fire_interval = 0.1
+magazine = 50
+reload_time = 1.4
+muzzle_speed = 70.0
+spread = 0.032
+range_metres = 24.0
+zoom_fov = 62.0
+move_scale = 1.07
+drop = 8.0
+drag = 0.6
+display_name = "Hornet"
+class_word = "Fast and light"
+blurb = "The fastest trigger there is. Short reach, so get close."

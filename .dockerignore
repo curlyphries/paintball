@@ -1,0 +1,15 @@
+# What Docker may read from this folder when it builds the all-in-one image (Dockerfile).
+# The rule is "nothing, unless it is named here". So an .env or a folder full of art can
+# never end up inside an image by accident, and builds stay quick.
+# Adding a file to the image means adding a line here too.
+*
+
+# The relay.
+!server/package.json
+!server/package-lock.json
+!server/index.js
+
+# The game and its web server's settings.
+!export/web/
+!nginx.conf
+!start.sh
